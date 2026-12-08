@@ -51,3 +51,13 @@ func TestCreateAndEditForms(t *testing.T) {
 		})
 	}
 }
+
+func TestHealth(t *testing.T) {
+	t.Parallel()
+
+	response := httptest.NewRecorder()
+	(&Handler{}).Routes().ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/healthz", nil))
+	if response.Code != http.StatusOK || response.Body.String() != "ok\n" {
+		t.Fatalf("health check returned %d %q", response.Code, response.Body.String())
+	}
+}
