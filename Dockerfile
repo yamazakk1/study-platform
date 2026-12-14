@@ -9,5 +9,6 @@ FROM alpine:3.22
 WORKDIR /app
 COPY --from=build /study-platform /app/study-platform
 COPY web /app/web
+COPY db/migrations /app/migrations
 EXPOSE 8080
 CMD ["/app/study-platform"]

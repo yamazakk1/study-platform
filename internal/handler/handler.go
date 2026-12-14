@@ -287,7 +287,7 @@ func (h *Handler) saveSubject(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Неверный ID", 400)
 		return
 	}
-	p := page{Kind: "subject", Title: "Дисциплина", Editing: v > 0, Subject: domain.Subject{ID: v, Name: r.FormValue("name")}}
+	p := page{Kind: "subject", Title: "Дисциплина", Editing: v > 0, Subject: domain.Subject{ID: v, Name: r.FormValue("name"), Description: r.FormValue("description"), ShortName: r.FormValue("short_name")}}
 	if err := h.service.SaveSubject(r.Context(), p.Subject); err != nil {
 		h.formError(w, r, p, err)
 		return

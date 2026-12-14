@@ -74,7 +74,7 @@ func TestIntegrationSubjectValidationAndPersistence(t *testing.T) {
 		name   string
 		status int
 	}{{"   ", 400}, {" Math ", 303}, {"Math", 400}} {
-		req := httptest.NewRequest(http.MethodPost, "/subjects/form", strings.NewReader(url.Values{"name": {tc.name}}.Encode()))
+		req := httptest.NewRequest(http.MethodPost, "/subjects/form", strings.NewReader(url.Values{"name": {tc.name}, "description": {"Linear algebra"}, "short_name": {"LA"}}.Encode()))
 		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 		res := httptest.NewRecorder()
 		routes.ServeHTTP(res, req)
@@ -86,7 +86,7 @@ func TestIntegrationSubjectValidationAndPersistence(t *testing.T) {
 		}
 	}
 	subjects, err := store.Subjects(t.Context())
-	if err != nil || len(subjects) != 1 || subjects[0].Name != "Math" {
+	if err != nil || len(subjects) != 1 || subjects[0].Name != "Math" || subjects[0].Description != "Linear algebra" || subjects[0].ShortName != "LA" {
 		t.Fatalf("subjects=%v err=%v", subjects, err)
 	}
 	for _, path := range []string{"/students/form", "/curricula/form", "/subjects/form", "/grades/form"} {
