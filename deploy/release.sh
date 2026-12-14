@@ -24,7 +24,7 @@ if [[ "$action" == schema && -z "$tag" ]]; then
   exit
 fi
 if [[ ! "$tag" =~ ^(build|prod)-[1-9][0-9]*$ || ! "$enabled" =~ ^(true|false)$ || -n "$extra" ]]; then
-  echo 'Expected schema or migrate/backup/deploy <image-tag> true|false' >&2
+  echo 'Expected schema or load/migrate/backup/deploy <image-tag> true|false' >&2
   exit 2
 fi
 if [[ "$stand" == stage && "$action" == deploy ]]; then
@@ -41,6 +41,11 @@ work=$(mktemp -d .release.XXXXXX)
 trap 'rm -rf -- "$work"' EXIT
 
 case "$action" in
+  load)
+    docker image load
+    docker image inspect "yamazakki/students-app:$tag" --format '{{.Id}}'
+    exit
+    ;;
   backup)
     [[ "$stand" == prod ]]
     mkdir -p backups
