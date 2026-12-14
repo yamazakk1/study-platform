@@ -14,7 +14,8 @@ CREATE TABLE curricula (
 CREATE TABLE subjects (
     id BIGSERIAL PRIMARY KEY,
     name TEXT NOT NULL UNIQUE CHECK (btrim(name) <> ''),
-    description TEXT
+    description TEXT,
+    short_name TEXT
 );
 CREATE TABLE curriculum_subjects (
     curriculum_id BIGINT NOT NULL REFERENCES curricula(id),

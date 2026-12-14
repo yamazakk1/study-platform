@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict e80sFRgXxe2vLhjKDEJhfpQBfsyWM19i3gUJuWRhGMKYN80GmkA0J7rhEIRKdOl
+\restrict nVeJ92SbeHiqdoeo5vdHCrG2pU6xZHY3kbZ1mJLV3hjkotFYBzTvxgaCM5RdvB7
 
 -- Dumped from database version 17.12
 -- Dumped by pg_dump version 17.12
@@ -200,6 +200,7 @@ CREATE TABLE public.subjects (
     id bigint NOT NULL,
     name text NOT NULL,
     description text,
+    short_name text,
     CONSTRAINT subjects_name_check CHECK ((btrim(name) <> ''::text))
 );
 
@@ -365,5 +366,5 @@ ALTER TABLE ONLY public.grades
 -- PostgreSQL database dump complete
 --
 
-\unrestrict e80sFRgXxe2vLhjKDEJhfpQBfsyWM19i3gUJuWRhGMKYN80GmkA0J7rhEIRKdOl
+\unrestrict nVeJ92SbeHiqdoeo5vdHCrG2pU6xZHY3kbZ1mJLV3hjkotFYBzTvxgaCM5RdvB7
 

@@ -79,7 +79,7 @@ func (r *Repository) SaveCurriculum(ctx context.Context, v domain.Curriculum) er
 }
 
 func (r *Repository) Subjects(ctx context.Context) ([]domain.Subject, error) {
-	rows, err := r.db.QueryContext(ctx, `SELECT id, name, COALESCE(description, '') FROM subjects ORDER BY name,id`)
+	rows, err := r.db.QueryContext(ctx, `SELECT id, name, COALESCE(description, ''), COALESCE(short_name, '') FROM subjects ORDER BY name,id`)
 	if err != nil {
 		return nil, err
 	}
@@ -87,7 +87,7 @@ func (r *Repository) Subjects(ctx context.Context) ([]domain.Subject, error) {
 	var out []domain.Subject
 	for rows.Next() {
 		var v domain.Subject
-		if err := rows.Scan(&v.ID, &v.Name, &v.Description); err != nil {
+		if err := rows.Scan(&v.ID, &v.Name, &v.Description, &v.ShortName); err != nil {
 			return nil, err
 		}
 		out = append(out, v)
@@ -97,15 +97,15 @@ func (r *Repository) Subjects(ctx context.Context) ([]domain.Subject, error) {
 
 func (r *Repository) Subject(ctx context.Context, id int64) (domain.Subject, error) {
 	var v domain.Subject
-	err := r.db.QueryRowContext(ctx, `SELECT id, name, COALESCE(description, '') FROM subjects WHERE id=$1`, id).Scan(&v.ID, &v.Name, &v.Description)
+	err := r.db.QueryRowContext(ctx, `SELECT id, name, COALESCE(description, ''), COALESCE(short_name, '') FROM subjects WHERE id=$1`, id).Scan(&v.ID, &v.Name, &v.Description, &v.ShortName)
 	return v, err
 }
 
 func (r *Repository) SaveSubject(ctx context.Context, v domain.Subject) error {
 	if v.ID == 0 {
-		return r.db.QueryRowContext(ctx, `INSERT INTO subjects(name, description) VALUES($1, $2) RETURNING id`, v.Name, v.Description).Scan(&v.ID)
+		return r.db.QueryRowContext(ctx, `INSERT INTO subjects(name, description, short_name) VALUES($1, $2, $3) RETURNING id`, v.Name, v.Description, v.ShortName).Scan(&v.ID)
 	}
-	res, err := r.db.ExecContext(ctx, `UPDATE subjects SET name=$1, description=$2 WHERE id=$3`, v.Name, v.Description, v.ID)
+	res, err := r.db.ExecContext(ctx, `UPDATE subjects SET name=$1, description=$2, short_name=$3 WHERE id=$4`, v.Name, v.Description, v.ShortName, v.ID)
 	return updated(res, err)
 }
 
