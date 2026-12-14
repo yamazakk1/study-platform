@@ -99,6 +99,7 @@ func New(s *service.Service) (*Handler, error) {
 func (h *Handler) Routes() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /", h.home)
+	mux.HandleFunc("GET /healthz", health)
 	mux.HandleFunc("GET /students/form", h.studentForm)
 	mux.HandleFunc("POST /students/form", h.saveStudent)
 	mux.HandleFunc("GET /curricula/form", h.curriculumForm)
@@ -111,6 +112,12 @@ func (h *Handler) Routes() http.Handler {
 	mux.HandleFunc("POST /grades/form", h.saveGrade)
 	mux.Handle("GET /style.css", http.FileServer(http.Dir("web")))
 	return mux
+}
+
+func health(w http.ResponseWriter, _ *http.Request) {
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	_, _ = w.Write([]byte("ok\n"))
 }
 
 func (h *Handler) render(w http.ResponseWriter, p page, status int) {

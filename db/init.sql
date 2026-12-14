@@ -32,6 +32,8 @@ CREATE TABLE grades (
     value TEXT NOT NULL CHECK (value IN ('PASS', 'FAIL', '2', '3', '4', '5')),
     UNIQUE (academic_year, semester_number, student_id, subject_id)
 );
+
+
 CREATE INDEX grades_student_idx ON grades(student_id);
 CREATE INDEX curriculum_subjects_subject_idx ON curriculum_subjects(subject_id);
 CREATE FUNCTION count_students_by_form(form_name TEXT) RETURNS BIGINT
